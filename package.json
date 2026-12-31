@@ -1,0 +1,28 @@
+{
+  "name": "kerala-startup-map",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.3",
+    "leaflet": "^1.9.4",
+    "leaflet.markercluster": "^1.5.3",
+    "next": "^16.4.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "license": "MIT",
+  "description": "A free, open map of startups and tech companies in Kerala, India.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nidalahmd/kerala-startup-map-public.git"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
