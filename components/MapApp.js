@@ -12,7 +12,7 @@ const TYPES = [["", "All"], ["Startup", "Startups"], ["Company", "Companies"], [
 const colorOf = s => SECTOR_COLORS[s] || "#0E6B74";
 const safe = u => /^https?:\/\//i.test(u || "") ? u : "";
 const hostOf = u => { try { return new URL(safe(u)).hostname; } catch { return ""; } };
-const where = d => [d.place, d.district].filter(Boolean).join(", ");
+const where = d => [...new Set([d.place, d.district].filter(Boolean))].join(", ");
 const initial = n => (String(n || "?").match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase();
 const esc = x => String(x ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const isCo = d => d.type !== "Hub" && d.type !== "Investor";
@@ -222,6 +222,7 @@ export default function MapApp({listings, available, sample = false, jobs: allJo
         <header className="phead">
           <div className="brand"><span lang="ml">കേരള</span><b>Startup Map</b></div>
           <p className="stat">{available ? <><b>{count.toLocaleString()}</b> {f.sector || f.type || f.district || f.q ? "matches" : "places"}{hiringCount > 0 && <em className="pill">{hiringCount} hiring</em>}{sample && <em className="pill">Sample data</em>}</> : "The directory is temporarily unavailable."}</p>
+        {available && count > 0 && <button className="peekbtn" onClick={() => setSheet("half")}>See the list ↑</button>}
         </header>
         {hasJobs && <div className="tabs" role="tablist">
           <button role="tab" aria-selected={tab === "places"} className={tab === "places" ? "on" : ""} onClick={() => setTab("places")}>Places</button>
@@ -243,6 +244,7 @@ export default function MapApp({listings, available, sample = false, jobs: allJo
               {d.hiring && <span className="tag hire">Hiring</span>}</button></li>)}
           </ul>
           {shown.length > visible && <button className="more" onClick={() => setVisible(v => v + 120)}>Show {Math.min(120, shown.length - visible)} more</button>}
+          <nav className="mlinks" aria-label="Site"><a href="/about">About</a><a href="/faq">FAQ</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></nav>
           {!shown.length && <div className="empty"><b>No matches</b><p>Try another district or clear the filters.</p><button className="btn" onClick={() => setF(EMPTY)}>Clear filters</button></div>}
         </> : <div className="jobs">
           <div className="controls"><input className="search" type="search" aria-label="Search roles" placeholder="Search roles or companies" value={jq} onChange={e => setJq(e.target.value)}/>

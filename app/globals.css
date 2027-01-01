@@ -108,13 +108,20 @@ h1,h2,h3{letter-spacing:-.015em;margin:0}h2{font-size:17px}.sub{display:block;co
 /* phones: list becomes a bottom sheet */
 @media(max-width:900px){
   .panel{left:0;right:0;top:auto;bottom:0;width:auto;border-radius:20px 20px 0 0;transition:height .32s cubic-bezier(.3,.9,.3,1);background-position:0 16px,0 20px}
-  .s-peek{height:158px}.s-half{height:56dvh}.s-full{height:calc(100dvh - 64px)}
+  .s-peek{height:196px}.s-half{height:56dvh}.s-full{height:calc(100dvh - 64px)}
   .grab{display:block;width:100%;border:0;background:none;padding:9px 0 0;touch-action:none;border-radius:0}
   .grab i{display:block;width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto}
   .phead{padding:10px 16px 2px}.brand{font-size:19px}
   .s-peek .controls>:not(.search),.s-peek .results,.s-peek .tabs,.s-peek .note,.s-peek .more,.s-peek .empty,.s-peek .detail{display:none}
   .corner{top:10px;right:10px;padding:4px}.corner a{display:none}.corner .cta{margin:0}
   .leaflet-control-zoom{display:none}
+}
+.peekbtn,.mlinks{display:none}
+@media(max-width:900px){
+  .peekbtn{display:none;margin:8px 16px 0;padding:8px 14px;border-radius:999px;font-size:13.5px}
+  .s-peek .peekbtn{display:inline-block}
+  .mlinks{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}.mlinks a{color:var(--mu);font-size:13px;padding:6px 10px;border-radius:999px;background:var(--wash);text-decoration:none}
+  .s-peek .mlinks{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   .pin,.ring,.detail,.loader *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}
